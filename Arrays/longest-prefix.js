@@ -1,0 +1,21 @@
+// 14. Longest Common Prefix
+// Write a function to find the longest common prefix string amongst an array of strings.
+// If there is no common prefix, return an empty string "".
+
+// Example 1:
+// Input: strs = ["flower","flow","flight"]
+// Output: "fl"
+function findLongestCommonPrefix(strs) {
+  let n = strs.length;
+  if (!n) return "";
+
+  let prefix = strs[0];
+  for (let i = 1; i < n; i++) {
+    while (strs[i].indexOf(prefix) !== 0) {
+      prefix = prefix.slice(0, prefix.length - 1);
+      if (!prefix) return;
+    }
+  }
+  return prefix;
+}
+console.log(findLongestCommonPrefix(["flower", "flow", "flight"]));
